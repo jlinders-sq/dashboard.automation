@@ -1,3 +1,4 @@
+using DotNetEnv;
 using Microsoft.Playwright;
 using Reqnroll;
 using Reqnroll.BoDi;
@@ -20,11 +21,13 @@ public class PlaywrightHooks
     [BeforeTestRun]
     public static async Task BeforeTestRun()
     {
+        // <-- 2. Laad het .env bestand in vóórdat Playwright start
+        Env.TraversePath().Load();
         _playwright = await Playwright.CreateAsync();
         _browser = await _playwright.Chromium.LaunchAsync(new BrowserTypeLaunchOptions
         {
-            Headless = false, // Zet op true voor CI/CD of snellere achtergrondruns
-            SlowMo = 50       // Optioneel: vertraagt acties met 50ms zodat je kunt meekijken
+            Headless = true, // Zet op true voor CI/CD for snellere achtergrondruns
+            SlowMo = 0       // Optioneel: vertraagt acties met 50ms zodat je kunt meekijken
         });
     }
 
