@@ -1,0 +1,66 @@
+using Microsoft.Playwright;
+using Reqnroll;
+using Reqnroll.BoDi;
+
+namespace Dashboard.Tests.Hooks;
+
+[Binding]
+public class PlaywrightHooks
+{
+    private readonly IObjectContainer _container;
+    private static IPlaywright? _playwright;
+    private static IBrowser? _browser;
+    private IBrowserContext? _context;
+
+    public PlaywrightHooks(IObjectContainer container)
+    {
+        _container = container;
+    }
+
+    [BeforeTestRun]
+    public static async Task BeforeTestRun()
+    {
+        _playwright = await Playwright.CreateAsync();
+        _browser = await _playwright.Chromium.LaunchAsync(new BrowserTypeLaunchOptions
+        {
+            Headless = false, // Zet op true voor CI/CD of snellere achtergrondruns
+            SlowMo = 50       // Optioneel: vertraagt acties met 50ms zodat je kunt meekijken
+        });
+    }
+
+    [BeforeScenario]
+    public async Task BeforeScenario()
+    {
+        if (_browser == null) return;
+
+        // Maak per scenario een geïsoleerde browser-sessie (schone cookies/cache)
+        _context = await _browser.NewContextAsync(new BrowserNewContextOptions
+        {
+            ViewportSize = new ViewportSize { Width = 1920, Height = 1080 }
+        });
+
+        var page = await _context.NewPageAsync();
+
+        // Registreer IPage zodat Reqnroll deze automatisch injecteert in je Pages en Steps
+        _container.RegisterInstanceAs(page);
+    }
+
+    [AfterScenario]
+    public async Task AfterScenario()
+    {
+        if (_context != null)
+        {
+            await _context.CloseAsync();
+        }
+    }
+
+    [AfterTestRun]
+    public static async Task AfterTestRun()
+    {
+        if (_browser != null)
+        {
+            await _browser.CloseAsync();
+        }
+        _playwright?.Dispose();
+    }
+}
