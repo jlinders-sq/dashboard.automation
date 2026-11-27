@@ -9,8 +9,7 @@ namespace JouwProject.Pages
     public class LoginPage
     {
         private readonly IPage _page;
-        private const string LoginUrl = "https://demo-clientagenda.onrender.com/";
-
+    
         public LoginPage(IPage page)
         {
             _page = page;
@@ -27,7 +26,7 @@ namespace JouwProject.Pages
 
         public async Task NavigeerNaarLoginPaginaAsync()
         {
-            await _page.GotoAsync(LoginUrl);
+            await _page.GotoAsync("/login");
         }
 
         public async Task VulWachtwoordInAsync(string wachtwoord)

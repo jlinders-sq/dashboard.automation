@@ -12,6 +12,7 @@ public class PlaywrightHooks
     private static IPlaywright? _playwright;
     private static IBrowser? _browser;
     private IBrowserContext? _context;
+    private static string _baseUrl = string.Empty;
 
     public PlaywrightHooks(IObjectContainer container)
     {
@@ -23,6 +24,15 @@ public class PlaywrightHooks
     {
         // <-- 2. Laad het .env bestand in vóórdat Playwright start
         Env.TraversePath().Load();
+
+        // 2. Controleer direct of BASE_URL bestaat; zo niet, stop de gehele testrun
+        var baseUrl = Environment.GetEnvironmentVariable("BASE_URL");
+        if (string.IsNullOrWhiteSpace(baseUrl))
+        {
+            throw new InvalidOperationException(
+                "CRITICAL: 'BASE_URL' ontbreekt of is leeg in het .env bestand (of environment variables). Testrun wordt afgebroken.");
+        }
+        _baseUrl = baseUrl;
         _playwright = await Playwright.CreateAsync();
         _browser = await _playwright.Chromium.LaunchAsync(new BrowserTypeLaunchOptions
         {
@@ -36,9 +46,11 @@ public class PlaywrightHooks
     {
         if (_browser == null) return;
 
+
         // Maak per scenario een geïsoleerde browser-sessie (schone cookies/cache)
         _context = await _browser.NewContextAsync(new BrowserNewContextOptions
         {
+            BaseURL = _baseUrl,
             ViewportSize = new ViewportSize { Width = 1920, Height = 1080 }
         });
 
