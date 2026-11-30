@@ -27,7 +27,11 @@ jobs:
 
       # 4. Installeer de Playwright browsers (Chromium) op de runner
       - name: Install Playwright Browsers
-        run: pwsh bin/Release/net8.0/playwright.ps1 install chromium --with-deps
+        shell: pwsh
+        run: |
+          $script = Get-ChildItem -Path . -Filter "playwright.ps1" -Recurse | Select-Object -First 1
+          if (-not $script) { throw "playwright.ps1 niet gevonden. Controleer of 'dotnet build' succesvol was." }
+          & $script.FullName install chromium --with-deps
 
       # 5. Draai de tests 
       - name: Run Playwright tests
