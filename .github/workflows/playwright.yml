@@ -46,7 +46,7 @@ jobs:
         run: >
           dotnet test --configuration Release --no-build
           --logger "trx;LogFileName=test-results.trx"
-          --logger "junit;LogFileName=junit-results.xml;MethodFormat=Class;FailureBodyFormat=Verbose"
+          --logger "junit;LogFileName=junit-results.xml;MethodFormat=Class;TestSuiteName=ClassName;FailureBodyFormat=Verbose"
         
         
       # 6 omzeten naar een visueel leesbaar bestand
@@ -55,6 +55,7 @@ jobs:
         if: always()
         with:
           junit_files: "**/TestResults/junit-results.xml"
+          report_individual_runs: true
 
       # 7. Upload testresultaten (ook als tests falen)
       - name: Upload test results
