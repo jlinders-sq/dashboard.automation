@@ -1,0 +1,46 @@
+name: Playwright Tests (C# + Reqnroll)
+
+on:
+  schedule:
+    # Draait elke dag om 02:00 UTC (03:00 Nederlandse tijd in de winter)
+    - cron: '0 2 * * *'
+  workflow_dispatch: # Hiermee kun je de tests ook handmatig starten in GitHub
+
+jobs:
+  e2e-tests:
+    runs-on: ubuntu-latest
+
+    steps:
+      # 1. Haal de code op
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      # 2. Installeer .NET (pas versie aan naar bijv. 8.0.x of 9.0.x)
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+
+      # 3. Build het C# testproject
+      - name: Build test project
+        run: dotnet build --configuration Release
+
+      # 4. Installeer de Playwright browsers (Chromium) op de runner
+      - name: Install Playwright Browsers
+        run: pwsh bin/Release/net8.0/playwright.ps1 install chromium --with-deps
+
+      # 5. Draai de tests 
+      - name: Run Playwright tests
+        env:
+          BASE_URL: ${{ vars.BASE_URL }}
+          CLIENT_USERNAME: ${{ secrets.CLIENT_USERNAME }}
+          CLIENT_PASSWORD: ${{ secrets.CLIENT_PASSWORD }}
+        run: dotnet test --configuration Release --no-build --logger "trx;LogFileName=test-results.trx"
+
+      # 6. Upload testresultaten (ook als tests falen)
+      - name: Upload test results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-test-results
+          path: "**/TestResults/*.trx"
