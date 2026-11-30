@@ -36,15 +36,18 @@ public class PlaywrightHooks
         }
         _baseUrl = baseUrl;
 
-        // 3. Start de NPM-applicatie en wacht tot deze bereikbaar is op _baseUrl
-        var frontendPath = Environment.GetEnvironmentVariable("FRONTEND_PATH");
-        if (string.IsNullOrWhiteSpace(frontendPath))
+        // 3. Start de NPM-applicatie als deze naar localhost (of 127.0.0.1) verwijst en wacht tot deze bereikbaar is op _baseUrl
+        if (IsLocalhost(_baseUrl))
         {
-            throw new InvalidOperationException(
-                "CRITICAL: 'FRONTEND_PATH' ontbreekt of is leeg in het .env bestand (of environment variables). Testrun wordt afgebroken.");
-        }
+            var frontendPath = Environment.GetEnvironmentVariable("FRONTEND_PATH");
+            if (string.IsNullOrWhiteSpace(frontendPath))
+            {
+                throw new InvalidOperationException(
+                    "CRITICAL: 'FRONTEND_PATH' ontbreekt of is leeg in het .env bestand (of environment variables). Testrun wordt afgebroken.");
+            }
 
-        await StartNpmAppAsync(_baseUrl, frontendPath);
+            await StartNpmAppAsync(_baseUrl, frontendPath);
+        }
 
         _playwright = await Playwright.CreateAsync();
         _browser = await _playwright.Chromium.LaunchAsync(new BrowserTypeLaunchOptions
@@ -98,7 +101,16 @@ public class PlaywrightHooks
             _npmProcess.Dispose();
         }
     }
+    private static bool IsLocalhost(string url)
+    {
+        if (Uri.TryCreate(url, UriKind.Absolute, out var uri))
+        {
+            return uri.IsLoopback; // Geeft true terug voor 'localhost', '127.0.0.1' en '[::1]'
+        }
 
+        return url.Contains("localhost", StringComparison.OrdinalIgnoreCase)
+               || url.Contains("127.0.0.1");
+    }
     private static async Task StartNpmAppAsync(string url, string frontendPath)
     {
         // Optioneel: als de app lokaal al handmatig draait, start hem dan niet nogmaals op
@@ -144,7 +156,12 @@ public class PlaywrightHooks
 
     private static async Task<bool> IsServerReachableAsync(string url)
     {
-        using var client = new HttpClient();
+        using var handler = new HttpClientHandler
+        {
+            // Accepteer self-signed certificaten op localhost
+            ServerCertificateCustomValidationCallback = HttpClientHandler.DangerousAcceptAnyServerCertificateValidator
+        };
+        using var client = new HttpClient(handler);
         try
         {
             var response = await client.GetAsync(url);
