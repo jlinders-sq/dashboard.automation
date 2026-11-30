@@ -54,7 +54,7 @@ jobs:
         uses: EnricoMi/publish-unit-test-result-action@v2
         if: always()
         with:
-          files: "**/TestResults/*.trx"
+          junit_files: "**/TestResults/junit-results.xml"
 
       # 7. Upload testresultaten (ook als tests falen)
       - name: Upload test results
