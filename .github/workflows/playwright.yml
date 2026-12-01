@@ -3,7 +3,7 @@ name: Playwright Tests (C# + Reqnroll)
 on:
   schedule:
     # Draait elke dag om 02:00 UTC (03:00 Nederlandse tijd in de winter)
-    - cron: '0 2 * * *'
+    - cron: '15 11 * * *'
   workflow_dispatch: # Hiermee kun je de tests ook handmatig starten in GitHub
 
 permissions:
