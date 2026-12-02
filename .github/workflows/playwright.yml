@@ -1,6 +1,9 @@
 name: Playwright Tests (C# + Reqnroll)
 
 on:
+  push:
+    branches:
+      - master # draait de tests bij elke push naar de master branch
   schedule:
     # Draait elke dag om 12:45 UTC (12:15 Nederlandse tijd in de winter)
     - cron: '45 12 * * *'
