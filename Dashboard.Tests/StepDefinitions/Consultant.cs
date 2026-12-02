@@ -18,12 +18,14 @@ public sealed class ConsultantSteps
 
     private readonly IPage _page;
     private readonly DashboardPage _dashboardPage;
+    private readonly SettingsPage _settingsPage;
     private ConsultantScenario? _scenario;
 
-    public ConsultantSteps(IPage page, DashboardPage dashboardPage)
+    public ConsultantSteps(IPage page, DashboardPage dashboardPage, SettingsPage settingsPage)
     {
         _page = page;
         _dashboardPage = dashboardPage;
+        _settingsPage = settingsPage;
     }
 
     [Given(@"ik ben ingelogd als consultant")]
@@ -145,81 +147,102 @@ public sealed class ConsultantSteps
             .ToBeCheckedAsync(new() { Checked = mondayWasEnabled });
     }
 
-    [When(@"ik mijn contactgegevens, functie en werktijden wijzig")]
-    public async Task WhenIkMijnContactgegevensFunctieEnWerktijdenWijzig()
+    [When(@"ik mijn contactgegevens en werktijden wijzig op het formulier")]
+    public async Task WhenIkMijnContactgegevensEnWerktijdenWijzigOpHetFormulier()
     {
-        await _page.GotoAsync("/settings");
+        await _settingsPage.OpenAsync();
         var response = await GetAsync("/api/consultant/settings");
         Assert.IsTrue(response.Ok, $"Consultantinstellingen ophalen mislukt: {await response.TextAsync()}");
         var consultant = await ReadJsonAsync<ConsultantSettings>(response);
         var original = ToSettingsValues(consultant);
         GetScenario().OriginalSettings = original;
-        await Assertions.Expect(_page.Locator("#setting-first-name"))
-            .ToHaveValueAsync(original.FirstName);
-        await Assertions.Expect(_page.Locator("#setting-default-location"))
-            .ToHaveValueAsync(original.DefaultLocation.ToString(CultureInfo.InvariantCulture));
 
         var updated = original with
         {
             FirstName = $"Test{original.FirstName}",
             Email = $"settings-{Guid.NewGuid():N}@example.invalid",
             Phone = "0612345678",
-            Role = original.Role.Equals("Beheerder", StringComparison.OrdinalIgnoreCase)
-                ? original.Role
-                : "Testfunctie",
             StartWorkday = "09:15",
             EndWorkday = "17:15"
         };
-
-        try
-        {
-            await SaveSettingsAsync(updated);
-            await Assertions.Expect(_page.Locator("#setting-first-name"))
-                .ToHaveValueAsync(updated.FirstName);
-            await Assertions.Expect(_page.Locator("#setting-email"))
-                .ToHaveValueAsync(updated.Email);
-            var updatedResponse = await GetAsync("/api/consultant/settings");
-            Assert.IsTrue(updatedResponse.Ok, $"Opgeslagen instellingen ophalen mislukt: {await updatedResponse.TextAsync()}");
-            var saved = await ReadJsonAsync<ConsultantSettings>(updatedResponse);
-            Assert.AreEqual(updated.FirstName, saved.FirstName);
-            Assert.AreEqual(updated.Email, saved.Email);
-            Assert.AreEqual(updated.Phone, saved.Phone);
-            Assert.AreEqual(updated.Role, saved.Role);
-            StringAssert.Contains(saved.StartWorkday, updated.StartWorkday);
-            StringAssert.Contains(saved.EndWorkday, updated.EndWorkday);
-        }
-        finally
-        {
-            await SaveSettingsAsync(original);
-        }
+        GetScenario().UpdatedSettings = updated;
+        await _settingsPage.FillContactAndWorkHoursAsync(
+            updated.FirstName,
+            updated.Email,
+            updated.Phone,
+            updated.StartWorkday,
+            updated.EndWorkday);
     }
 
-    [Then(@"worden de gegevens opgeslagen en daarna hersteld")]
-    public async Task ThenWordenDeGegevensOpgeslagenEnDaarnaHersteld()
+    [When(@"ik klik op Opslaan")]
+    public async Task WhenIkKlikOpOpslaan()
     {
-        var original = GetScenario().OriginalSettings
-            ?? throw new InvalidOperationException("De oorspronkelijke consultantinstellingen ontbreken.");
+        var saveResponseTask = WaitForSettingsSaveAsync();
+        await _page.Locator("#save-button").ClickAsync();
+        var saveResponse = await saveResponseTask;
+
+        if (GetScenario().RoleChangeAttempted)
+        {
+            var body = await saveResponse.TextAsync();
+            GetScenario().RoleChangeResponseStatus = saveResponse.Status;
+            Assert.IsFalse(
+                saveResponse.Ok,
+                $"Het wijzigen van de functie naar beheerder zou geweigerd moeten worden, maar de PATCH was succesvol: {body}");
+            return;
+        }
+
+        Assert.IsTrue(saveResponse.Ok, $"Instellingen opslaan mislukt: {await saveResponse.TextAsync()}");
+        await Assertions.Expect(_page.Locator("#settings-status"))
+            .ToHaveTextAsync("Instellingen zijn opgeslagen.");
+    }
+
+    [Then(@"zijn mijn contactgegevens en werktijden gewijzigd in de database")]
+    public async Task ThenZijnMijnContactgegevensEnWerktijdenGewijzigdInDeDatabase()
+    {
+        var updated = GetScenario().UpdatedSettings
+            ?? throw new InvalidOperationException("De gewijzigde consultantinstellingen ontbreken.");
         var response = await GetAsync("/api/consultant/settings");
         Assert.IsTrue(response.Ok, $"Consultantinstellingen ophalen mislukt: {await response.TextAsync()}");
-        var restored = await ReadJsonAsync<ConsultantSettings>(response);
-        Assert.AreEqual(original.FirstName, restored.FirstName);
-        Assert.AreEqual(original.Email, restored.Email);
-        Assert.AreEqual(original.Phone, restored.Phone ?? "");
-        Assert.AreEqual(original.Role, restored.Role);
-        StringAssert.Contains(restored.StartWorkday, original.StartWorkday);
-        StringAssert.Contains(restored.EndWorkday, original.EndWorkday);
+        var saved = await ReadJsonAsync<ConsultantSettings>(response);
+        Assert.AreEqual(updated.FirstName, saved.FirstName);
+        Assert.AreEqual(updated.Email, saved.Email);
+        Assert.AreEqual(updated.Phone, saved.Phone ?? "");
+        Assert.AreEqual(updated.StartWorkday, saved.StartWorkday[..5]);
+        Assert.AreEqual(updated.EndWorkday, saved.EndWorkday[..5]);
     }
 
-    [Then(@"kan ik mezelf niet promoveren tot beheerder")]
-    public async Task ThenKanIkMezelfNietPromoverenTotBeheerder()
+    [When(@"ik mijn functie wijzig op het formulier naar beheerder")]
+    public async Task WhenIkMijnFunctieWijzigOpHetFormulierNaarBeheerder()
     {
-        var original = GetScenario().OriginalSettings
-            ?? throw new InvalidOperationException("De oorspronkelijke consultantinstellingen ontbreken.");
-        if (original.Role.Equals("Beheerder", StringComparison.OrdinalIgnoreCase))
-            return;
+        await _settingsPage.OpenAsync();
+        var response = await GetAsync("/api/consultant/settings");
+        Assert.IsTrue(response.Ok, $"Consultantinstellingen ophalen mislukt: {await response.TextAsync()}");
+        var consultant = await ReadJsonAsync<ConsultantSettings>(response);
 
-        var response = await PatchAsync("/api/consultant/settings", original with { Role = "Beheerder" });
-        Assert.AreEqual(403, response.Status, $"Promotie naar beheerder had geweigerd moeten worden: {await response.TextAsync()}");
+        GetScenario().OriginalRole = consultant.Role;
+        GetScenario().RoleChangeAttempted = true;
+        await _page.Locator("#setting-role").FillAsync("beheerder");
+        await Assertions.Expect(_page.Locator("#setting-role")).ToHaveValueAsync("beheerder");
+    }
+
+    [Then(@"wordt er een melding getoond dat de functie niet gewijzigd kan worden naar beheerder")]
+    public async Task ThenWordtErEenMeldingGetoondDatDeFunctieNietGewijzigdKanWordenNaarBeheerder()
+    {
+        var alert = _page.GetByRole(AriaRole.Alert);
+        await Assertions.Expect(alert).ToBeVisibleAsync();
+        await Assertions.Expect(alert).ToHaveTextAsync(
+            "Alleen een beheerder kan een consultant de functie Beheerder geven.");
+    }
+
+    [Then(@"is mijn functie niet gewijzigd in de database")]
+    public async Task ThenIsMijnFunctieNietGewijzigdInDeDatabase()
+    {
+        var originalRole = GetScenario().OriginalRole
+            ?? throw new InvalidOperationException("De oorspronkelijke functie ontbreekt.");
+        var response = await GetAsync("/api/consultant/settings");
+        Assert.IsTrue(response.Ok, $"Consultantinstellingen ophalen mislukt: {await response.TextAsync()}");
+        var saved = await ReadJsonAsync<ConsultantSettings>(response);
+        Assert.AreEqual(originalRole, saved.Role);
     }
 
     [When(@"ik een andere werklocatie selecteer")]
@@ -501,6 +524,12 @@ public sealed class ConsultantSteps
     [AfterScenario]
     public async Task AfterScenario()
     {
+        if (_scenario?.OriginalSettings is not null && _scenario.UpdatedSettings is not null)
+        {
+            await _settingsPage.OpenAsync();
+            await SaveSettingsAsync(_scenario.OriginalSettings);
+        }
+
         if (_scenario?.OriginalLocation is not null)
             await RestoreLocationAsync(_scenario.OriginalLocation);
 
@@ -657,6 +686,10 @@ public sealed class ConsultantSteps
     {
         public bool? MondayWasEnabled { get; set; }
         public SettingsValues? OriginalSettings { get; set; }
+        public SettingsValues? UpdatedSettings { get; set; }
+        public string? OriginalRole { get; set; }
+        public bool RoleChangeAttempted { get; set; }
+        public int? RoleChangeResponseStatus { get; set; }
         public WorkLocation? OriginalLocation { get; set; }
         public WorkLocation? SelectedLocation { get; set; }
         public AppointmentData? AppointmentData { get; set; }

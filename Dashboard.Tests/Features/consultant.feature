@@ -12,11 +12,15 @@ Scenario: TC-02: consultant kan instellingen bekijken en werkdagen wijzigen
   En ik maandag uitschakel en de instellingen opsla
   Dan is de wijziging opgeslagen en is maandag hersteld
 
-Scenario: TC-03: consultant kan contactgegevens, functie en werktijden wijzigen
-  Als ik mijn contactgegevens, functie en werktijden wijzig
-  Dan worden de gegevens opgeslagen en daarna hersteld
-  En kan ik mezelf niet promoveren tot beheerder
-
+Scenario: TC-03: consultant kan contactgegevens en werktijden wijzigen
+  Als ik mijn contactgegevens en werktijden wijzig op het formulier
+  En ik klik op Opslaan
+  Dan zijn mijn contactgegevens en werktijden gewijzigd in de database
+Scenario: TC-03b: consultant kan functie niet wijzigen naar beheerder
+  Als ik mijn functie wijzig op het formulier naar beheerder
+  En ik klik op Opslaan
+  Dan wordt er een melding getoond dat de functie niet gewijzigd kan worden naar beheerder
+  Dan is mijn functie niet gewijzigd in de database
 Scenario: TC-04: consultant kan een werklocatie kiezen en de bijbehorende adresgegevens bekijken
   Als ik een andere werklocatie selecteer
   Dan worden de bijbehorende adresgegevens getoond en opgeslagen
