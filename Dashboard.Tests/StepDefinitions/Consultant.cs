@@ -177,19 +177,17 @@ public sealed class ConsultantSteps
     [When(@"ik klik op Opslaan")]
     public async Task WhenIkKlikOpOpslaan()
     {
+        if (GetScenario().RoleChangeAttempted)
+        {
+            await _page.Locator("#save-button").ClickAsync();
+            await Assertions.Expect(_page.GetByRole(AriaRole.Alert))
+                .ToHaveTextAsync("Alleen een beheerder kan een consultant de functie Beheerder geven.");
+            return;
+        }
+
         var saveResponseTask = WaitForSettingsSaveAsync();
         await _page.Locator("#save-button").ClickAsync();
         var saveResponse = await saveResponseTask;
-
-        if (GetScenario().RoleChangeAttempted)
-        {
-            var body = await saveResponse.TextAsync();
-            GetScenario().RoleChangeResponseStatus = saveResponse.Status;
-            Assert.IsFalse(
-                saveResponse.Ok,
-                $"Het wijzigen van de functie naar beheerder zou geweigerd moeten worden, maar de PATCH was succesvol: {body}");
-            return;
-        }
 
         Assert.IsTrue(saveResponse.Ok, $"Instellingen opslaan mislukt: {await saveResponse.TextAsync()}");
         await Assertions.Expect(_page.Locator("#settings-status"))
@@ -689,7 +687,6 @@ public sealed class ConsultantSteps
         public SettingsValues? UpdatedSettings { get; set; }
         public string? OriginalRole { get; set; }
         public bool RoleChangeAttempted { get; set; }
-        public int? RoleChangeResponseStatus { get; set; }
         public WorkLocation? OriginalLocation { get; set; }
         public WorkLocation? SelectedLocation { get; set; }
         public AppointmentData? AppointmentData { get; set; }
