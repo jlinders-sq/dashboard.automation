@@ -157,7 +157,7 @@ public sealed class ConsultantSteps
 
         var updated = original with
         {
-            FirstName = $"Test{original.FirstName}",
+            FirstName = $"{original.FirstName}",
             Email = $"settings-{Guid.NewGuid():N}@example.invalid",
             Phone = "0612345678",
             Role = original.Role.Equals("Beheerder", StringComparison.OrdinalIgnoreCase)
