@@ -185,6 +185,8 @@ public sealed class ConsultantSteps
     {
         var updated = GetScenario().UpdatedSettings
             ?? throw new InvalidOperationException("De gewijzigde consultantinstellingen ontbreken.");
+        await Assertions.Expect(_page.Locator("#settings-status"))
+            .ToHaveTextAsync("Instellingen zijn opgeslagen.");
         var response = await GetAsync("/api/consultant/settings");
         Assert.IsTrue(response.Ok, $"Consultantinstellingen ophalen mislukt: {await response.TextAsync()}");
         var saved = await ReadJsonAsync<ConsultantSettings>(response);
