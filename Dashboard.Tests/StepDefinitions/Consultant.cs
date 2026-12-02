@@ -154,10 +154,14 @@ public sealed class ConsultantSteps
         var consultant = await ReadJsonAsync<ConsultantSettings>(response);
         var original = ToSettingsValues(consultant);
         GetScenario().OriginalSettings = original;
+        await Assertions.Expect(_page.Locator("#setting-first-name"))
+            .ToHaveValueAsync(original.FirstName);
+        await Assertions.Expect(_page.Locator("#setting-default-location"))
+            .ToHaveValueAsync(original.DefaultLocation.ToString(CultureInfo.InvariantCulture));
 
         var updated = original with
         {
-            FirstName = $"{original.FirstName}",
+            FirstName = $"Test{original.FirstName}",
             Email = $"settings-{Guid.NewGuid():N}@example.invalid",
             Phone = "0612345678",
             Role = original.Role.Equals("Beheerder", StringComparison.OrdinalIgnoreCase)
@@ -170,6 +174,10 @@ public sealed class ConsultantSteps
         try
         {
             await SaveSettingsAsync(updated);
+            await Assertions.Expect(_page.Locator("#setting-first-name"))
+                .ToHaveValueAsync(updated.FirstName);
+            await Assertions.Expect(_page.Locator("#setting-email"))
+                .ToHaveValueAsync(updated.Email);
             var updatedResponse = await GetAsync("/api/consultant/settings");
             Assert.IsTrue(updatedResponse.Ok, $"Opgeslagen instellingen ophalen mislukt: {await updatedResponse.TextAsync()}");
             var saved = await ReadJsonAsync<ConsultantSettings>(updatedResponse);
