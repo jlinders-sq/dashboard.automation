@@ -553,7 +553,10 @@ public sealed class ConsultantSteps
                 await checkbox.UncheckAsync();
         }
 
+        var saveResponseTask = WaitForSettingsSaveAsync();
         await _page.Locator("#save-button").ClickAsync();
+        var saveResponse = await saveResponseTask;
+        Assert.IsTrue(saveResponse.Ok, $"Instellingen opslaan mislukt: {await saveResponse.TextAsync()}");
         await Assertions.Expect(_page.Locator("#settings-status"))
             .ToHaveTextAsync("Instellingen zijn opgeslagen.");
     }
