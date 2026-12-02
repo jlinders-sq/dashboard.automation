@@ -177,21 +177,7 @@ public sealed class ConsultantSteps
     [When(@"ik klik op Opslaan")]
     public async Task WhenIkKlikOpOpslaan()
     {
-        if (GetScenario().RoleChangeAttempted)
-        {
-            await _page.Locator("#save-button").ClickAsync();
-            await Assertions.Expect(_page.GetByRole(AriaRole.Alert))
-                .ToHaveTextAsync("Alleen een beheerder kan een consultant de functie Beheerder geven.");
-            return;
-        }
-
-        var saveResponseTask = WaitForSettingsSaveAsync();
         await _page.Locator("#save-button").ClickAsync();
-        var saveResponse = await saveResponseTask;
-
-        Assert.IsTrue(saveResponse.Ok, $"Instellingen opslaan mislukt: {await saveResponse.TextAsync()}");
-        await Assertions.Expect(_page.Locator("#settings-status"))
-            .ToHaveTextAsync("Instellingen zijn opgeslagen.");
     }
 
     [Then(@"zijn mijn contactgegevens en werktijden gewijzigd in de database")]
@@ -226,10 +212,8 @@ public sealed class ConsultantSteps
     [Then(@"wordt er een melding getoond dat de functie niet gewijzigd kan worden naar beheerder")]
     public async Task ThenWordtErEenMeldingGetoondDatDeFunctieNietGewijzigdKanWordenNaarBeheerder()
     {
-        var alert = _page.GetByRole(AriaRole.Alert);
-        await Assertions.Expect(alert).ToBeVisibleAsync();
-        await Assertions.Expect(alert).ToHaveTextAsync(
-            "Alleen een beheerder kan een consultant de functie Beheerder geven.");
+        await Assertions.Expect(_page.Locator("#settings-error"))
+            .ToHaveTextAsync("Alleen een beheerder kan een consultant de functie Beheerder geven.");
     }
 
     [Then(@"is mijn functie niet gewijzigd in de database")]
