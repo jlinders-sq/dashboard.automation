@@ -15,6 +15,7 @@ Scenario: TC-02: consultant kan instellingen bekijken en werkdagen wijzigen
 Scenario: TC-03: consultant kan contactgegevens en werktijden wijzigen
   Als ik mijn contactgegevens en werktijden wijzig op het formulier
   En ik klik op Opslaan
+  Dan wordt er een melding getoond dat de wijzigingen zijn opgeslagen
   Dan zijn mijn contactgegevens en werktijden gewijzigd in de database
 Scenario: TC-03b: consultant kan functie niet wijzigen naar beheerder
   Als ik mijn functie wijzig op het formulier naar beheerder

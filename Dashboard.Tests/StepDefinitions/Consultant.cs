@@ -185,8 +185,6 @@ public sealed class ConsultantSteps
     {
         var updated = GetScenario().UpdatedSettings
             ?? throw new InvalidOperationException("De gewijzigde consultantinstellingen ontbreken.");
-        await Assertions.Expect(_page.Locator("#settings-status"))
-            .ToHaveTextAsync("Instellingen zijn opgeslagen.");
         var response = await GetAsync("/api/consultant/settings");
         Assert.IsTrue(response.Ok, $"Consultantinstellingen ophalen mislukt: {await response.TextAsync()}");
         var saved = await ReadJsonAsync<ConsultantSettings>(response);
@@ -216,6 +214,13 @@ public sealed class ConsultantSteps
     {
         await Assertions.Expect(_page.Locator("#settings-error"))
             .ToHaveTextAsync("Alleen een beheerder kan een consultant de functie Beheerder geven.");
+    }
+
+    [Then("wordt er een melding getoond dat de wijzigingen zijn opgeslagen")]
+    public async Task ThenWordtErEenMeldingGetoondDatDeWijzigingenZijnOpgeslagen()
+    {
+        await Assertions.Expect(_page.Locator("#settings-status"))
+            .ToHaveTextAsync("Instellingen zijn opgeslagen.");
     }
 
     [Then(@"is mijn functie niet gewijzigd in de database")]
@@ -748,4 +753,7 @@ public sealed class ConsultantSteps
     }
 
     private sealed record ApiResult(int Status, JsonElement Body);
+
+    
+
 }
