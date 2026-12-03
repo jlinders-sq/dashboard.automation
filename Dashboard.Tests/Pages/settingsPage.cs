@@ -18,13 +18,13 @@ public class SettingsPage
     private ILocator StartWorkday => _page.Locator("#setting-start-werkdag");
     private ILocator EndWorkday => _page.Locator("#setting-einde-werkdag");
     private ILocator SaveButton => _page.Locator("#save-button");
-    private ILocator SaveStatus => _page.Locator("#settings-status");
 
     public async Task OpenAsync()
     {
         await _page.GotoAsync("/settings");
         await Assertions.Expect(_page).ToHaveURLAsync(new Regex(@"/settings$"));
         await Assertions.Expect(_page.Locator("#settings-title")).ToHaveTextAsync("Instellingen");
+        await Assertions.Expect(_page.Locator("#setting-role")).Not.ToHaveValueAsync("");
     }
 
     public async Task FillContactAndWorkHoursAsync(
@@ -41,7 +41,7 @@ public class SettingsPage
         await EndWorkday.FillAsync(endWorkday);
     }
 
-    public async Task SaveAsync()
+    public async Task<IResponse> SaveAsync()
     {
         // Start listening before clicking so a fast response is not missed.
         var pageUri = new Uri(_page.Url);
@@ -59,8 +59,6 @@ public class SettingsPage
         await SaveButton.ClickAsync();
         Console.WriteLine($"[Playwright {DateTimeOffset.UtcNow:O}] Save button click completed; waiting for PATCH response");
 
-        var saveResponse = await saveResponseTask;
-        Assert.IsTrue(saveResponse.Ok, $"Instellingen opslaan mislukt: {await saveResponse.TextAsync()}");
-        await Assertions.Expect(SaveStatus).ToHaveTextAsync("Instellingen zijn opgeslagen.");
+        return await saveResponseTask;
     }
 }

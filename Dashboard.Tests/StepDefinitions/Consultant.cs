@@ -178,7 +178,12 @@ public sealed class ConsultantSteps
     [When(@"ik klik op Opslaan")]
     public async Task WhenIkKlikOpOpslaan()
     {
-        await _settingsPage.SaveAsync();
+        var response = await _settingsPage.SaveAsync();
+        var message = $"Instellingen opslaan mislukt: {await response.TextAsync()}";
+        if (GetScenario().RoleChangeAttempted)
+            Assert.IsFalse(response.Ok, message);
+        else
+            Assert.IsTrue(response.Ok, message);
     }
 
     [Then(@"zijn mijn contactgegevens en werktijden gewijzigd in de database")]
