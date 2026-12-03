@@ -1,0 +1,597 @@
+{
+  "settings": {
+    "components": {
+      "code": true,
+      "binaries": false
+    },
+    "targetId": "net10.0",
+    "targetDisplayName": ".NETCoreApp,Version=v10.0"
+  },
+  "analysisStartTime": "2026-12-03T12:56:10.8915554Z",
+  "analysisEndTime": "2026-12-03T12:56:15.4377778Z",
+  "privacyModeHelpUrl": "https://go.microsoft.com/fwlink/?linkid=2270980",
+  "stats": {
+    "summary": {
+      "projects": 1,
+      "issues": 4,
+      "incidents": 17,
+      "effort": 17
+    },
+    "charts": {
+      "severity": {
+        "Mandatory": 3,
+        "Optional": 2,
+        "Potential": 12,
+        "Information": 0
+      },
+      "category": {
+        "NuGet": 4,
+        "Project": 1,
+        "Api": 12
+      }
+    }
+  },
+  "projects": [
+    {
+      "path": "Dashboard.Tests\\Dashboard.Tests.csproj",
+      "startingProject": true,
+      "issues": 4,
+      "storyPoints": 17,
+      "properties": {
+        "appName": "Dashboard.Tests",
+        "projectKind": "DotNetCoreApp",
+        "frameworks": [
+          "net8.0"
+        ],
+        "languages": [
+          "C#"
+        ],
+        "tools": [
+          "MSBuild"
+        ],
+        "isSdkStyle": true,
+        "isTestProject": true,
+        "numberOfFiles": 18,
+        "numberOfCodeFiles": 14,
+        "linesTotal": 6279,
+        "linesOfCode": 2646,
+        "totalApiScanned": 3377,
+        "minLinesOfCodeToChange": 12,
+        "maxLinesOfCodeToChange": 12
+      },
+      "ruleInstances": [
+        {
+          "incidentId": "6665a88c-4483-410a-a574-accc97e00f87",
+          "ruleId": "NuGet.0003",
+          "projectPath": "Dashboard.Tests\\Dashboard.Tests.csproj",
+          "state": "Active",
+          "location": {
+            "snippetModel": {
+              "unrestricted": "System.Net.Http, 4.3.4\n\nRecommendation:\n\nPackage functionality included with new framework reference",
+              "protected": "System.Net.Http, 4.3.4\n\nRecommendation:\n\nPackage functionality included with new framework reference"
+            },
+            "kind": "File",
+            "path": "Dashboard.Tests\\Dashboard.Tests.csproj",
+            "snippet": "System.Net.Http, 4.3.4\n\nRecommendation:\n\nPackage functionality included with new framework reference",
+            "protectedSnippet": "System.Net.Http, 4.3.4\n\nRecommendation:\n\nPackage functionality included with new framework reference",
+            "label": "System.Net.Http 4.3.4",
+            "properties": {
+              "PackageId": "System.Net.Http",
+              "PackageVersion": "4.3.4",
+              "PackageNewVersion": null,
+              "PackageReplacements": null
+            }
+          }
+        },
+        {
+          "incidentId": "8b7babf0-3753-4189-b783-c0fbe8ca6bec",
+          "ruleId": "NuGet.0003",
+          "projectPath": "Dashboard.Tests\\Dashboard.Tests.csproj",
+          "state": "Active",
+          "location": {
+            "snippetModel": {
+              "unrestricted": "System.Text.RegularExpressions, 4.3.1\n\nRecommendation:\n\nPackage functionality included with new framework reference",
+              "protected": "System.Text.RegularExpressions, 4.3.1\n\nRecommendation:\n\nPackage functionality included with new framework reference"
+            },
+            "kind": "File",
+            "path": "Dashboard.Tests\\Dashboard.Tests.csproj",
+            "snippet": "System.Text.RegularExpressions, 4.3.1\n\nRecommendation:\n\nPackage functionality included with new framework reference",
+            "protectedSnippet": "System.Text.RegularExpressions, 4.3.1\n\nRecommendation:\n\nPackage functionality included with new framework reference",
+            "label": "System.Text.RegularExpressions 4.3.1",
+            "properties": {
+              "PackageId": "System.Text.RegularExpressions",
+              "PackageVersion": "4.3.1",
+              "PackageNewVersion": null,
+              "PackageReplacements": null
+            }
+          }
+        },
+        {
+          "incidentId": "14482f7c-a704-4ab5-b871-59638e0ad2e5",
+          "ruleId": "NuGet.0005",
+          "projectPath": "Dashboard.Tests\\Dashboard.Tests.csproj",
+          "state": "Active",
+          "location": {
+            "snippetModel": {
+              "unrestricted": "MSTest.TestAdapter, 3.1.1\n\nRecommendation:\n\nShould be replaced.\nRemove MSTest.TestAdapter, and replace with new package MSTest.TestAdapter, 4.5.3",
+              "protected": "MSTest.TestAdapter, 3.1.1\n\nRecommendation:\n\nShould be replaced.\nRemove MSTest.TestAdapter, and replace with new package MSTest.TestAdapter, 4.5.3"
+            },
+            "kind": "File",
+            "path": "Dashboard.Tests\\Dashboard.Tests.csproj",
+            "snippet": "MSTest.TestAdapter, 3.1.1\n\nRecommendation:\n\nShould be replaced.\nRemove MSTest.TestAdapter, and replace with new package MSTest.TestAdapter, 4.5.3",
+            "protectedSnippet": "MSTest.TestAdapter, 3.1.1\n\nRecommendation:\n\nShould be replaced.\nRemove MSTest.TestAdapter, and replace with new package MSTest.TestAdapter, 4.5.3",
+            "label": "MSTest.TestAdapter 3.1.1",
+            "properties": {
+              "PackageId": "MSTest.TestAdapter",
+              "PackageVersion": "3.1.1",
+              "PackageNewVersion": null,
+              "PackageReplacements": null
+            }
+          }
+        },
+        {
+          "incidentId": "22ec70bd-2cfd-4e57-b5b2-c1d0c44a02ed",
+          "ruleId": "NuGet.0005",
+          "projectPath": "Dashboard.Tests\\Dashboard.Tests.csproj",
+          "state": "Active",
+          "location": {
+            "snippetModel": {
+              "unrestricted": "MSTest.TestFramework, 3.1.1\n\nRecommendation:\n\nShould be replaced.\nRemove MSTest.TestFramework, and replace with new package MSTest.TestFramework, 4.5.3",
+              "protected": "MSTest.TestFramework, 3.1.1\n\nRecommendation:\n\nShould be replaced.\nRemove MSTest.TestFramework, and replace with new package MSTest.TestFramework, 4.5.3"
+            },
+            "kind": "File",
+            "path": "Dashboard.Tests\\Dashboard.Tests.csproj",
+            "snippet": "MSTest.TestFramework, 3.1.1\n\nRecommendation:\n\nShould be replaced.\nRemove MSTest.TestFramework, and replace with new package MSTest.TestFramework, 4.5.3",
+            "protectedSnippet": "MSTest.TestFramework, 3.1.1\n\nRecommendation:\n\nShould be replaced.\nRemove MSTest.TestFramework, and replace with new package MSTest.TestFramework, 4.5.3",
+            "label": "MSTest.TestFramework 3.1.1",
+            "properties": {
+              "PackageId": "MSTest.TestFramework",
+              "PackageVersion": "3.1.1",
+              "PackageNewVersion": null,
+              "PackageReplacements": null
+            }
+          }
+        },
+        {
+          "incidentId": "bd843d39-a47a-4d26-9c5a-b883e0bb9e6a",
+          "ruleId": "Project.0002",
+          "projectPath": "Dashboard.Tests\\Dashboard.Tests.csproj",
+          "state": "Active",
+          "location": {
+            "snippetModel": {
+              "unrestricted": "Current target framework: net8.0\nRecommended target framework: net10.0",
+              "protected": "Current target framework: net8.0\nRecommended target framework: net10.0"
+            },
+            "kind": "File",
+            "path": "Dashboard.Tests\\Dashboard.Tests.csproj",
+            "snippet": "Current target framework: net8.0\nRecommended target framework: net10.0",
+            "protectedSnippet": "Current target framework: net8.0\nRecommended target framework: net10.0",
+            "properties": {
+              "CurrentTargetFramework": "net8.0",
+              "RecommendedTargetFramework": "net10.0"
+            }
+          }
+        },
+        {
+          "incidentId": "51caec17-f157-42c7-9714-5e5e568a5d22",
+          "ruleId": "Api.0003",
+          "description": "Breaking change: URI length limits removed ",
+          "projectPath": "Dashboard.Tests\\Dashboard.Tests.csproj",
+          "state": "Active",
+          "location": {
+            "snippetModel": {
+              "unrestricted": "new Uri(_page.Url)",
+              "protected": "T:System.Uri"
+            },
+            "kind": "File",
+            "path": "Dashboard.Tests\\StepDefinitions\\Consultant.cs",
+            "snippet": "new Uri(_page.Url)",
+            "protectedSnippet": "T:System.Uri",
+            "label": "T:System.Uri",
+            "properties": {
+              "CharCount": "37657"
+            },
+            "links": [
+              {
+                "title": "API documentation",
+                "url": "https://github.com/dotnet/docs/blob/main/docs/core/compatibility/networking/10.0/uri-length-limits-removed.md",
+                "isCustom": false
+              }
+            ],
+            "line": 618,
+            "column": 50
+          }
+        },
+        {
+          "incidentId": "701b3395-44c2-4d1c-8fc9-1a180bde6cc1",
+          "ruleId": "Api.0003",
+          "description": "Breaking change: URI length limits removed ",
+          "projectPath": "Dashboard.Tests\\Dashboard.Tests.csproj",
+          "state": "Active",
+          "location": {
+            "snippetModel": {
+              "unrestricted": "new Uri(_page.Url)",
+              "protected": "M:System.Uri.#ctor(System.String)"
+            },
+            "kind": "File",
+            "path": "Dashboard.Tests\\StepDefinitions\\Consultant.cs",
+            "snippet": "new Uri(_page.Url)",
+            "protectedSnippet": "M:System.Uri.#ctor(System.String)",
+            "label": "M:System.Uri.#ctor(System.String)",
+            "properties": {
+              "CharCount": "37657"
+            },
+            "links": [
+              {
+                "title": "API documentation",
+                "url": "https://github.com/dotnet/docs/blob/main/docs/core/compatibility/networking/10.0/uri-length-limits-removed.md",
+                "isCustom": false
+              }
+            ],
+            "line": 618,
+            "column": 50
+          }
+        },
+        {
+          "incidentId": "ac863296-cbe9-46ad-ab7d-46d9995e3a31",
+          "ruleId": "Api.0003",
+          "description": "Breaking change: URI length limits removed ",
+          "projectPath": "Dashboard.Tests\\Dashboard.Tests.csproj",
+          "state": "Active",
+          "location": {
+            "snippetModel": {
+              "unrestricted": "new Uri(new Uri(_page.Url), path)",
+              "protected": "T:System.Uri"
+            },
+            "kind": "File",
+            "path": "Dashboard.Tests\\StepDefinitions\\Consultant.cs",
+            "snippet": "new Uri(new Uri(_page.Url), path)",
+            "protectedSnippet": "T:System.Uri",
+            "label": "T:System.Uri",
+            "properties": {
+              "CharCount": "37657"
+            },
+            "links": [
+              {
+                "title": "API documentation",
+                "url": "https://github.com/dotnet/docs/blob/main/docs/core/compatibility/networking/10.0/uri-length-limits-removed.md",
+                "isCustom": false
+              }
+            ],
+            "line": 618,
+            "column": 42
+          }
+        },
+        {
+          "incidentId": "8482417d-4933-4796-8385-a537c0acf0f9",
+          "ruleId": "Api.0003",
+          "description": "Breaking change: URI length limits removed ",
+          "projectPath": "Dashboard.Tests\\Dashboard.Tests.csproj",
+          "state": "Active",
+          "location": {
+            "snippetModel": {
+              "unrestricted": "new Uri(new Uri(_page.Url), path)",
+              "protected": "M:System.Uri.#ctor(System.Uri,System.String)"
+            },
+            "kind": "File",
+            "path": "Dashboard.Tests\\StepDefinitions\\Consultant.cs",
+            "snippet": "new Uri(new Uri(_page.Url), path)",
+            "protectedSnippet": "M:System.Uri.#ctor(System.Uri,System.String)",
+            "label": "M:System.Uri.#ctor(System.Uri,System.String)",
+            "properties": {
+              "CharCount": "37657"
+            },
+            "links": [
+              {
+                "title": "API documentation",
+                "url": "https://github.com/dotnet/docs/blob/main/docs/core/compatibility/networking/10.0/uri-length-limits-removed.md",
+                "isCustom": false
+              }
+            ],
+            "line": 618,
+            "column": 42
+          }
+        },
+        {
+          "incidentId": "b1a5d7a1-5e7b-476c-8908-87e79eacfd47",
+          "ruleId": "Api.0003",
+          "description": "Breaking change: URI length limits removed ",
+          "projectPath": "Dashboard.Tests\\Dashboard.Tests.csproj",
+          "state": "Active",
+          "location": {
+            "snippetModel": {
+              "unrestricted": "var response = await _page.APIRequest.DeleteAsync(\r\n                UrlFor($\u0022/api/appointments/{Uri.EscapeDataString(_scenario.CreatedAppointmentId)}\u0022));",
+              "protected": "T:System.Uri"
+            },
+            "kind": "File",
+            "path": "Dashboard.Tests\\StepDefinitions\\Consultant.cs",
+            "snippet": "var response = await _page.APIRequest.DeleteAsync(\r\n                UrlFor($\u0022/api/appointments/{Uri.EscapeDataString(_scenario.CreatedAppointmentId)}\u0022));",
+            "protectedSnippet": "T:System.Uri",
+            "label": "T:System.Uri",
+            "properties": {
+              "CharCount": "37657"
+            },
+            "links": [
+              {
+                "title": "API documentation",
+                "url": "https://github.com/dotnet/docs/blob/main/docs/core/compatibility/networking/10.0/uri-length-limits-removed.md",
+                "isCustom": false
+              }
+            ],
+            "line": 526,
+            "column": 12
+          }
+        },
+        {
+          "incidentId": "62d54238-5b09-4f3b-84b5-68ebbcd9329f",
+          "ruleId": "Api.0003",
+          "description": "Breaking change: URI length limits removed ",
+          "projectPath": "Dashboard.Tests\\Dashboard.Tests.csproj",
+          "state": "Active",
+          "location": {
+            "snippetModel": {
+              "unrestricted": "var saveResponseTask = _page.WaitForResponseAsync(response =\u003E\r\n            response.Url == new Uri(new Uri(_page.Url), \u0022/api/consultant/settings\u0022).ToString()\r\n            \u0026\u0026 response.Request.Method == \u0022PATCH\u0022);",
+              "protected": "T:System.Uri"
+            },
+            "kind": "File",
+            "path": "Dashboard.Tests\\Pages\\settingsPage.cs",
+            "snippet": "var saveResponseTask = _page.WaitForResponseAsync(response =\u003E\r\n            response.Url == new Uri(new Uri(_page.Url), \u0022/api/consultant/settings\u0022).ToString()\r\n            \u0026\u0026 response.Request.Method == \u0022PATCH\u0022);",
+            "protectedSnippet": "T:System.Uri",
+            "label": "T:System.Uri",
+            "properties": {
+              "CharCount": "2022"
+            },
+            "links": [
+              {
+                "title": "API documentation",
+                "url": "https://github.com/dotnet/docs/blob/main/docs/core/compatibility/networking/10.0/uri-length-limits-removed.md",
+                "isCustom": false
+              }
+            ],
+            "line": 45,
+            "column": 8
+          }
+        },
+        {
+          "incidentId": "15b6706e-fe3b-41ba-ba25-85dcf57fb509",
+          "ruleId": "Api.0003",
+          "description": "Breaking change: URI length limits removed ",
+          "projectPath": "Dashboard.Tests\\Dashboard.Tests.csproj",
+          "state": "Active",
+          "location": {
+            "snippetModel": {
+              "unrestricted": "var saveResponseTask = _page.WaitForResponseAsync(response =\u003E\r\n            response.Url == new Uri(new Uri(_page.Url), \u0022/api/consultant/settings\u0022).ToString()\r\n            \u0026\u0026 response.Request.Method == \u0022PATCH\u0022);",
+              "protected": "M:System.Uri.#ctor(System.String)"
+            },
+            "kind": "File",
+            "path": "Dashboard.Tests\\Pages\\settingsPage.cs",
+            "snippet": "var saveResponseTask = _page.WaitForResponseAsync(response =\u003E\r\n            response.Url == new Uri(new Uri(_page.Url), \u0022/api/consultant/settings\u0022).ToString()\r\n            \u0026\u0026 response.Request.Method == \u0022PATCH\u0022);",
+            "protectedSnippet": "M:System.Uri.#ctor(System.String)",
+            "label": "M:System.Uri.#ctor(System.String)",
+            "properties": {
+              "CharCount": "2022"
+            },
+            "links": [
+              {
+                "title": "API documentation",
+                "url": "https://github.com/dotnet/docs/blob/main/docs/core/compatibility/networking/10.0/uri-length-limits-removed.md",
+                "isCustom": false
+              }
+            ],
+            "line": 45,
+            "column": 8
+          }
+        },
+        {
+          "incidentId": "3a97615c-a842-4b13-91da-909c12cbaf7c",
+          "ruleId": "Api.0003",
+          "description": "Breaking change: URI length limits removed ",
+          "projectPath": "Dashboard.Tests\\Dashboard.Tests.csproj",
+          "state": "Active",
+          "location": {
+            "snippetModel": {
+              "unrestricted": "var saveResponseTask = _page.WaitForResponseAsync(response =\u003E\r\n            response.Url == new Uri(new Uri(_page.Url), \u0022/api/consultant/settings\u0022).ToString()\r\n            \u0026\u0026 response.Request.Method == \u0022PATCH\u0022);",
+              "protected": "T:System.Uri"
+            },
+            "kind": "File",
+            "path": "Dashboard.Tests\\Pages\\settingsPage.cs",
+            "snippet": "var saveResponseTask = _page.WaitForResponseAsync(response =\u003E\r\n            response.Url == new Uri(new Uri(_page.Url), \u0022/api/consultant/settings\u0022).ToString()\r\n            \u0026\u0026 response.Request.Method == \u0022PATCH\u0022);",
+            "protectedSnippet": "T:System.Uri",
+            "label": "T:System.Uri",
+            "properties": {
+              "CharCount": "2022"
+            },
+            "links": [
+              {
+                "title": "API documentation",
+                "url": "https://github.com/dotnet/docs/blob/main/docs/core/compatibility/networking/10.0/uri-length-limits-removed.md",
+                "isCustom": false
+              }
+            ],
+            "line": 45,
+            "column": 8
+          }
+        },
+        {
+          "incidentId": "5565b028-ea50-4093-9958-9deaccf48ee2",
+          "ruleId": "Api.0003",
+          "description": "Breaking change: URI length limits removed ",
+          "projectPath": "Dashboard.Tests\\Dashboard.Tests.csproj",
+          "state": "Active",
+          "location": {
+            "snippetModel": {
+              "unrestricted": "var saveResponseTask = _page.WaitForResponseAsync(response =\u003E\r\n            response.Url == new Uri(new Uri(_page.Url), \u0022/api/consultant/settings\u0022).ToString()\r\n            \u0026\u0026 response.Request.Method == \u0022PATCH\u0022);",
+              "protected": "M:System.Uri.#ctor(System.Uri,System.String)"
+            },
+            "kind": "File",
+            "path": "Dashboard.Tests\\Pages\\settingsPage.cs",
+            "snippet": "var saveResponseTask = _page.WaitForResponseAsync(response =\u003E\r\n            response.Url == new Uri(new Uri(_page.Url), \u0022/api/consultant/settings\u0022).ToString()\r\n            \u0026\u0026 response.Request.Method == \u0022PATCH\u0022);",
+            "protectedSnippet": "M:System.Uri.#ctor(System.Uri,System.String)",
+            "label": "M:System.Uri.#ctor(System.Uri,System.String)",
+            "properties": {
+              "CharCount": "2022"
+            },
+            "links": [
+              {
+                "title": "API documentation",
+                "url": "https://github.com/dotnet/docs/blob/main/docs/core/compatibility/networking/10.0/uri-length-limits-removed.md",
+                "isCustom": false
+              }
+            ],
+            "line": 45,
+            "column": 8
+          }
+        },
+        {
+          "incidentId": "831c9574-34d5-41c1-aa11-e7799336b994",
+          "ruleId": "Api.0003",
+          "description": "Breaking change: Support for empty environment variables ",
+          "projectPath": "Dashboard.Tests\\Dashboard.Tests.csproj",
+          "state": "Active",
+          "location": {
+            "snippetModel": {
+              "unrestricted": "startInfo.Environment[\u0022BROWSER\u0022] = \u0022none\u0022;",
+              "protected": "P:System.Diagnostics.ProcessStartInfo.Environment"
+            },
+            "kind": "File",
+            "path": "Dashboard.Tests\\Hooks\\LocalNpmApplication.cs",
+            "snippet": "startInfo.Environment[\u0022BROWSER\u0022] = \u0022none\u0022;",
+            "protectedSnippet": "P:System.Diagnostics.ProcessStartInfo.Environment",
+            "label": "P:System.Diagnostics.ProcessStartInfo.Environment",
+            "properties": {
+              "CharCount": "3360"
+            },
+            "links": [
+              {
+                "title": "API documentation",
+                "url": "https://github.com/dotnet/docs/blob/main/docs/core/compatibility/core-libraries/9.0/empty-env-variable.md",
+                "isCustom": false
+              }
+            ],
+            "line": 65,
+            "column": 8
+          }
+        },
+        {
+          "incidentId": "f2ecf55c-2246-4bbd-ba4c-b097034d5e27",
+          "ruleId": "Api.0003",
+          "description": "Breaking change: URI length limits removed ",
+          "projectPath": "Dashboard.Tests\\Dashboard.Tests.csproj",
+          "state": "Active",
+          "location": {
+            "snippetModel": {
+              "unrestricted": "if (Uri.TryCreate(url, UriKind.Absolute, out var uri))\r\n            return uri.IsLoopback;",
+              "protected": "T:System.Uri"
+            },
+            "kind": "File",
+            "path": "Dashboard.Tests\\Hooks\\LocalNpmApplication.cs",
+            "snippet": "if (Uri.TryCreate(url, UriKind.Absolute, out var uri))\r\n            return uri.IsLoopback;",
+            "protectedSnippet": "T:System.Uri",
+            "label": "T:System.Uri",
+            "properties": {
+              "CharCount": "3360"
+            },
+            "links": [
+              {
+                "title": "API documentation",
+                "url": "https://github.com/dotnet/docs/blob/main/docs/core/compatibility/networking/10.0/uri-length-limits-removed.md",
+                "isCustom": false
+              }
+            ],
+            "line": 42,
+            "column": 8
+          }
+        },
+        {
+          "incidentId": "93435d5f-dce8-41fe-acd3-9e68ede01b99",
+          "ruleId": "Api.0003",
+          "description": "Breaking change: URI length limits removed ",
+          "projectPath": "Dashboard.Tests\\Dashboard.Tests.csproj",
+          "state": "Active",
+          "location": {
+            "snippetModel": {
+              "unrestricted": "if (Uri.TryCreate(url, UriKind.Absolute, out var uri))\r\n            return uri.IsLoopback;",
+              "protected": "M:System.Uri.TryCreate(System.String,System.UriKind,System.Uri@)"
+            },
+            "kind": "File",
+            "path": "Dashboard.Tests\\Hooks\\LocalNpmApplication.cs",
+            "snippet": "if (Uri.TryCreate(url, UriKind.Absolute, out var uri))\r\n            return uri.IsLoopback;",
+            "protectedSnippet": "M:System.Uri.TryCreate(System.String,System.UriKind,System.Uri@)",
+            "label": "M:System.Uri.TryCreate(System.String,System.UriKind,System.Uri@)",
+            "properties": {
+              "CharCount": "3360"
+            },
+            "links": [
+              {
+                "title": "API documentation",
+                "url": "https://github.com/dotnet/docs/blob/main/docs/core/compatibility/networking/10.0/uri-length-limits-removed.md",
+                "isCustom": false
+              }
+            ],
+            "line": 42,
+            "column": 8
+          }
+        }
+      ],
+      "features": []
+    }
+  ],
+  "rules": {
+    "NuGet.0003": {
+      "id": "NuGet.0003",
+      "isFeature": false,
+      "description": "NuGet package functionality is included with framework reference.\n\nPackage needs to be removed.",
+      "label": "NuGet package functionality is included with framework reference",
+      "severity": "Mandatory",
+      "effort": 1,
+      "links": [
+        {
+          "url": "https://go.microsoft.com/fwlink/?linkid=2262609",
+          "isCustom": false
+        }
+      ]
+    },
+    "NuGet.0005": {
+      "id": "NuGet.0005",
+      "isFeature": false,
+      "description": "NuGet package is deprecated.\n\nGo to its documentation and if there is a guidance for replacement of functionality provided by this package.",
+      "label": "NuGet package is deprecated",
+      "severity": "Optional",
+      "effort": 1,
+      "links": [
+        {
+          "url": "https://go.microsoft.com/fwlink/?linkid=2262531",
+          "isCustom": false
+        }
+      ]
+    },
+    "Project.0002": {
+      "id": "Project.0002",
+      "isFeature": false,
+      "description": "Project\u0027s target framework(s) needs to be changed to the new target framework that you selected for this upgrade.\n\nDuring upgrade target framework will be adjusted to corresponding platform when applicable. In some cases project would result in multiple target frameworks after the upgrade if it was using features that now have their own platforms in modern .NET frameworks (windows, iOS, Android etc).",
+      "label": "Project\u0027s target framework(s) needs to be changed",
+      "severity": "Mandatory",
+      "effort": 1,
+      "links": [
+        {
+          "title": "Overview of porting from .NET Framework to .NET",
+          "url": "https://go.microsoft.com/fwlink/?linkid=2265227",
+          "isCustom": false
+        },
+        {
+          "title": ".NET project SDKs",
+          "url": "https://go.microsoft.com/fwlink/?linkid=2265226",
+          "isCustom": false
+        }
+      ]
+    },
+    "Api.0003": {
+      "id": "Api.0003",
+      "isFeature": false,
+      "description": "API has a behavioral change in selected .NET version: code and binaries may behave differently at runtime without needing recompilation, but the new behavior might be undesirable and require updates.",
+      "label": "Behavioral change in selected .NET version",
+      "severity": "Potential",
+      "effort": 1
+    }
+  }
+}
