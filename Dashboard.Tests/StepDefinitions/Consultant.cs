@@ -516,6 +516,8 @@ public sealed class ConsultantSteps
     {
         if (_scenario?.OriginalSettings is not null && _scenario.UpdatedSettings is not null)
         {
+            Console.WriteLine(
+                $"[Playwright {DateTimeOffset.UtcNow:O}] Restoring consultant settings after scenario");
             await _settingsPage.OpenAsync();
             await SaveSettingsAsync(_scenario.OriginalSettings);
         }

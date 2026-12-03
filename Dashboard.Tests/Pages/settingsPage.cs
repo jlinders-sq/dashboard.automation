@@ -45,12 +45,19 @@ public class SettingsPage
     {
         // Start listening before clicking so a fast response is not missed.
         var pageUri = new Uri(_page.Url);
-        Console.WriteLine($"[Playwright] Settings page {pageUri.GetLeftPart(UriPartial.Path)}");
+        Console.WriteLine($"[Playwright {DateTimeOffset.UtcNow:O}] Settings page {pageUri.GetLeftPart(UriPartial.Path)}");
+        var invalidControls = await _page.Locator(":invalid").EvaluateAllAsync<string[]>(
+            "elements => elements.map(element => element.id || element.getAttribute('name') || element.tagName)");
+        Console.WriteLine(
+            $"[Playwright {DateTimeOffset.UtcNow:O}] Invalid controls before save: " +
+            (invalidControls.Length == 0 ? "none" : string.Join(", ", invalidControls)));
         var saveResponseTask = _page.WaitForResponseAsync(response =>
             response.Url == new Uri(new Uri(_page.Url), "/api/consultant/settings").ToString()
             && response.Request.Method == "PATCH");
 
+        Console.WriteLine($"[Playwright {DateTimeOffset.UtcNow:O}] Save button click started");
         await SaveButton.ClickAsync();
+        Console.WriteLine($"[Playwright {DateTimeOffset.UtcNow:O}] Save button click completed; waiting for PATCH response");
 
         var saveResponse = await saveResponseTask;
         Assert.IsTrue(saveResponse.Ok, $"Instellingen opslaan mislukt: {await saveResponse.TextAsync()}");

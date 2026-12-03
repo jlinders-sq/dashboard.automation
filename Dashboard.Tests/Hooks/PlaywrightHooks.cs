@@ -64,17 +64,17 @@ public class PlaywrightHooks
         page.Request += (_, request) =>
         {
             if (IsConsultantSettingsRequest(request.Url))
-                Console.WriteLine($"[Playwright] REQUEST {request.Method} {LoggableUrl(request.Url)}");
+                Console.WriteLine($"[Playwright {DateTimeOffset.UtcNow:O}] REQUEST {request.Method} {LoggableUrl(request.Url)}");
         };
         page.Response += (_, response) =>
         {
             if (IsConsultantSettingsRequest(response.Url))
-                Console.WriteLine($"[Playwright] RESPONSE {response.Status} {response.Request.Method} {LoggableUrl(response.Url)}");
+                Console.WriteLine($"[Playwright {DateTimeOffset.UtcNow:O}] RESPONSE {response.Status} {response.Request.Method} {LoggableUrl(response.Url)}");
         };
         page.RequestFailed += (_, request) =>
         {
             if (IsConsultantSettingsRequest(request.Url))
-                Console.WriteLine($"[Playwright] REQUEST FAILED {request.Method} {LoggableUrl(request.Url)}");
+                Console.WriteLine($"[Playwright {DateTimeOffset.UtcNow:O}] REQUEST FAILED {request.Method} {LoggableUrl(request.Url)}");
         };
 
         // Registreer IPage zodat Reqnroll deze automatisch injecteert in je Pages en Steps
