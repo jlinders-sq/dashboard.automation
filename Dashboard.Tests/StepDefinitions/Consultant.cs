@@ -178,7 +178,7 @@ public sealed class ConsultantSteps
     [When(@"ik klik op Opslaan")]
     public async Task WhenIkKlikOpOpslaan()
     {
-        await _page.Locator("#save-button").ClickAsync();
+        await _settingsPage.SaveAsync();
     }
 
     [Then(@"zijn mijn contactgegevens en werktijden gewijzigd in de database")]
