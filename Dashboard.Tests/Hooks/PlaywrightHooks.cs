@@ -61,6 +61,22 @@ public class PlaywrightHooks
 
         var page = await _context.NewPageAsync();
 
+        page.Request += (_, request) =>
+        {
+            if (IsConsultantSettingsRequest(request.Url))
+                Console.WriteLine($"[Playwright] REQUEST {request.Method} {LoggableUrl(request.Url)}");
+        };
+        page.Response += (_, response) =>
+        {
+            if (IsConsultantSettingsRequest(response.Url))
+                Console.WriteLine($"[Playwright] RESPONSE {response.Status} {response.Request.Method} {LoggableUrl(response.Url)}");
+        };
+        page.RequestFailed += (_, request) =>
+        {
+            if (IsConsultantSettingsRequest(request.Url))
+                Console.WriteLine($"[Playwright] REQUEST FAILED {request.Method} {LoggableUrl(request.Url)}");
+        };
+
         // Registreer IPage zodat Reqnroll deze automatisch injecteert in je Pages en Steps
         _container.RegisterInstanceAs(page);
     }
@@ -84,6 +100,16 @@ public class PlaywrightHooks
         _playwright?.Dispose();
 
         _localNpmApplication?.Dispose();
+    }
+
+    private static bool IsConsultantSettingsRequest(string url) =>
+        Uri.TryCreate(url, UriKind.Absolute, out var uri)
+        && uri.AbsolutePath.Equals("/api/consultant/settings", StringComparison.OrdinalIgnoreCase);
+
+    private static string LoggableUrl(string url)
+    {
+        var uri = new Uri(url);
+        return uri.GetLeftPart(UriPartial.Path);
     }
 }
 

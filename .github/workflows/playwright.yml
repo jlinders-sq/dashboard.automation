@@ -50,6 +50,7 @@ jobs:
           E2E_CONSULTANT_PASSWORD: ${{ secrets.E2E_CONSULTANT_PASSWORD }}
         run: >
           dotnet test --configuration Release --no-build
+          --logger "console;verbosity=detailed"
           --logger "trx;LogFileName=test-results.trx"
           --logger "junit;LogFileName=junit-results.xml;MethodFormat=Class;TestSuiteName=ClassName;FailureBodyFormat=Verbose"
         

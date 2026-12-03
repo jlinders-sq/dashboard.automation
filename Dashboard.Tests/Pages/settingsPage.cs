@@ -44,6 +44,8 @@ public class SettingsPage
     public async Task SaveAsync()
     {
         // Start listening before clicking so a fast response is not missed.
+        var pageUri = new Uri(_page.Url);
+        Console.WriteLine($"[Playwright] Settings page {pageUri.GetLeftPart(UriPartial.Path)}");
         var saveResponseTask = _page.WaitForResponseAsync(response =>
             response.Url == new Uri(new Uri(_page.Url), "/api/consultant/settings").ToString()
             && response.Request.Method == "PATCH");
