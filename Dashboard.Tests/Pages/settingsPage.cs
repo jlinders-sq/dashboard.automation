@@ -43,7 +43,7 @@ public class SettingsPage
 
     public async Task SaveAsync()
     {
-        // Wait for the save response before clicking the save button
+        // Start listening before clicking so a fast response is not missed.
         var saveResponseTask = _page.WaitForResponseAsync(response =>
             response.Url == new Uri(new Uri(_page.Url), "/api/consultant/settings").ToString()
             && response.Request.Method == "PATCH");
