@@ -157,9 +157,10 @@ public sealed class ConsultantSteps
         var original = ToSettingsValues(consultant);
         GetScenario().OriginalSettings = original;
 
+        var updatedFirstName = original.FirstName == "E2E Test" ? "Test E2E" : "E2E Test";
         var updated = original with
         {
-            FirstName = $"Test{original.FirstName}",
+            FirstName = updatedFirstName,
             Email = $"settings-{Guid.NewGuid():N}@example.invalid",
             Phone = "0612345678",
             StartWorkday = "09:15",
