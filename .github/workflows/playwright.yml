@@ -48,6 +48,8 @@ jobs:
           CLIENT_PASSWORD: ${{ secrets.CLIENT_PASSWORD }}
           E2E_CONSULTANT_USERNAME: ${{ secrets.E2E_CONSULTANT_USERNAME }}
           E2E_CONSULTANT_PASSWORD: ${{ secrets.E2E_CONSULTANT_PASSWORD }}
+          E2E_BEHEERDER_USERNAME: ${{ secrets.E2E_BEHEERDER_USERNAME }}
+          E2E_BEHEERDER_PASSWORD: ${{ secrets.E2E_BEHEERDER_PASSWORD }}
         run: >
           dotnet test --configuration Release --no-build
           --logger "console;verbosity=detailed"
