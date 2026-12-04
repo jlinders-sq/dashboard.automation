@@ -25,3 +25,9 @@ Scenario: TC-04: beheerder kan de werklocatie van een consultant wijzigen
     En ik wijzig de locatie van de consultant
     En ik sla de consultantgegevens op
     Dan is de werklocatie van de consultant gewijzigd in de database
+
+Scenario: TC-05: beheerder kan de gegevens van een locatie wijzigen
+    Als ik een locatie selecteer
+    En ik wijzig de adresgegevens van de locatie
+    En ik sla de locatiegegevens op
+    Dan zijn de adresgegevens van de locatie gewijzigd in de database
