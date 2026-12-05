@@ -21,6 +21,7 @@ public class BeheerLocatiesPage
 
     private ILocator Actief => _page.Locator("#location-active");
     private ILocator SaveButton => _page.Locator("#save-button");
+    private ILocator CancelButton => _page.Locator("#cancel-button");
     private ILocator SaveStatus => _page.Locator("#location-status");
 
     private ILocator LocationSelect => _page.Locator("#location-select");
@@ -44,19 +45,6 @@ public class BeheerLocatiesPage
 
         await LocationSelect.SelectOptionAsync(optionValue);
         await Assertions.Expect(LocationSelect).ToHaveValueAsync(optionValue);
-    }
-
-    public async Task<LocationDetails> ReadSelectedLocationAsync()
-    {
-        var selectedValue = await LocationSelect.InputValueAsync();
-        return new LocationDetails(
-            int.Parse(selectedValue, CultureInfo.InvariantCulture),
-            await LocationName.InputValueAsync(),
-            await Adres.InputValueAsync(),
-            await Postcode.InputValueAsync(),
-            await Plaats.InputValueAsync(),
-            await Phone.InputValueAsync(),
-            await Actief.IsCheckedAsync() ? 1 : 0);
     }
 
     public async Task ExpectLocationDetailsAsync(
@@ -115,6 +103,12 @@ public class BeheerLocatiesPage
         await SaveButton.ClickAsync();
 
         return await saveResponseTask;
+    }
+
+    public async Task CancelAsync()
+    {
+        await CancelButton.ClickAsync();
+        await Assertions.Expect(_page).ToHaveURLAsync(new Regex(@"^https?://[^/]+/$"));
     }
 
     public async Task ExpectSavedAsync() =>

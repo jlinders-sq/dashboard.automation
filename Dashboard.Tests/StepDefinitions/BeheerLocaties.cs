@@ -18,6 +18,7 @@ public sealed class BeheerLocatiesSteps
     private readonly BeheerLocatiesPage _locatiesPage;
     private BeheerLocatiesPage.LocationDetails? _originalLocation;
     private BeheerLocatiesPage.LocationDetails? _updatedLocation;
+    private bool _locationWasSaved;
 
     public BeheerLocatiesSteps(IPage page, BeheerLocatiesPage locatiesPage)
     {
@@ -34,8 +35,8 @@ public sealed class BeheerLocatiesSteps
         Assert.IsTrue(locations.Length > 0, "Er is geen locatie beschikbaar om te wijzigen.");
 
         var location = locations[0];
+        _originalLocation = await GetLocationFromApiAsync(location.Id);
         await _locatiesPage.SelectLocationAsync(location.Id);
-        _originalLocation = await _locatiesPage.ReadSelectedLocationAsync();
     }
 
     [When(@"ik wijzig de adresgegevens van de locatie")]
@@ -64,6 +65,7 @@ public sealed class BeheerLocatiesSteps
         var updated = GetUpdatedLocation();
         var response = await _locatiesPage.SaveAsync(updated.Id);
         Assert.IsTrue(response.Ok, $"Locatiegegevens opslaan mislukt: {await response.TextAsync()}");
+        _locationWasSaved = true;
         await _locatiesPage.ExpectSavedAsync();
     }
 
@@ -81,10 +83,29 @@ public sealed class BeheerLocatiesSteps
         Assert.AreEqual(updated.Phone ?? "", saved.Phone ?? "");
     }
 
+    [When(@"ik annuleer het opslaan van de locatiegegevens")]
+    public async Task WhenIkAnnuleerHetOpslaanVanDeLocatiegegevens()
+    {
+        await _locatiesPage.CancelAsync();
+    }
+
+    [Then(@"zijn de gegevens van de locatie niet gewijzigd in de database")]
+    public async Task ThenZijnDeGegevensVanDeLocatieNietGewijzigdInDeDatabase()
+    {
+        var original = GetOriginalLocation();
+        var saved = await GetLocationFromApiAsync(original.Id);
+
+        Assert.AreEqual(original.Adres, saved.Adres);
+        Assert.AreEqual(NormalizePostcode(original.Postcode), NormalizePostcode(saved.Postcode));
+        Assert.AreEqual(original.Plaats, saved.Plaats);
+        Assert.AreEqual(original.Phone ?? "", saved.Phone ?? "");
+        Assert.AreEqual(original.IsActive, saved.IsActive);
+    }
+
     [AfterScenario]
     public async Task AfterScenario()
     {
-        if (_originalLocation is null || _updatedLocation is null)
+        if (!_locationWasSaved || _originalLocation is null)
             return;
 
         await _locatiesPage.FillLocationDetailsAsync(

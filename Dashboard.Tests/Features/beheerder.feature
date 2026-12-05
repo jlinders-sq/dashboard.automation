@@ -31,3 +31,8 @@ Scenario: TC-05: beheerder kan de gegevens van een locatie wijzigen
     En ik wijzig de adresgegevens van de locatie
     En ik sla de locatiegegevens op
     Dan zijn de adresgegevens van de locatie gewijzigd in de database
+Scenario: TC-06: beheerder kan het opslaan van de locatie annuleren
+    Als ik een locatie selecteer
+    En ik wijzig de adresgegevens van de locatie
+    En ik annuleer het opslaan van de locatiegegevens
+    Dan zijn de gegevens van de locatie niet gewijzigd in de database
