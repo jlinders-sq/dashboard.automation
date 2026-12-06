@@ -108,7 +108,7 @@ public class BeheerLocatiesPage
     public async Task CancelAsync()
     {
         await CancelButton.ClickAsync();
-        await Assertions.Expect(_page).ToHaveURLAsync(new Regex(@"^https?://[^/]+/$"));
+        await Assertions.Expect(_page).ToHaveURLAsync(new Regex(@"/dashboard$"));
     }
 
     public async Task ExpectSavedAsync() =>
